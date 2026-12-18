@@ -8,9 +8,10 @@ On September 24, 2026, the chosen local setup for Jubi's M5 Pro Mac with
 64 GB unified memory was Gemma 4 26B-A4B for Jeeves and Qwen 3.8 27B for
 larger tasks. The user preferred keeping Gemma's quality with a roughly
 three-second target for a large diff. This is a selection metric, not a
-generation timeout. Comparison models were removed.
+generation timeout. Comparison models were removed. Both chosen models were
+later removed too; [saved settings](#saved-settings) gives the current one.
 
-| Role | Installed Ollama tag | Download size |
+| Role | Ollama tag | Download size |
 | --- | --- | --- |
 | Default for Jeeves | `gemma4:26b-nvfp4` | 16 GB |
 | Larger model | `qwen3.8:27b-mlx` | 18 GB |
@@ -64,8 +65,9 @@ output. The final sarcastic provider test took 4.20 seconds.
 ## Saved settings
 
 Jubi's fish startup loads `~/.env`. Since October 17, 2026, it selects the
-`anthropic` provider with `claude-haiku-5-5`, and `jeeves --local` uses
-`qwen3.8:27b-mlx`, the local model that `~/.env` also keeps for other tools.
+`anthropic` provider with `claude-haiku-5-5`. On December 18, 2026,
+`jeeves --local` used `qwen4:35b-a3b`, also Pi's default local model, and
+`gemma4:26b-nvfp4` was removed from Ollama as unused.
 For another machine, choose an appropriate installed tag; the NVFP4 and MLX
 packages tested here are machine-specific.
 See [configuration](configuration.md) for all settings and prompt precedence.
