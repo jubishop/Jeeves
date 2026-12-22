@@ -172,11 +172,15 @@ startup; they should finish well under a second on a small repository.
 
 When Ctrl-C, a SIGTERM, or a closed terminal stops `bin/check --full`, it
 waits up to 5 minutes for `bin/check-application` to clean up, such as to
-delete a Simulator. Ctrl-C reaches both. After the others, `bin/check` sends
-`bin/check-application` a SIGTERM, which by default ends a script at once,
-with no cleanup, and leaves the command it was running. So a script that has
-something to clean up handles SIGTERM, and a shell script starts its last or
-only command with `exec`, so that the command gets the signal.
+delete a Simulator. Ctrl-C's SIGINT and a closed terminal's SIGHUP reach
+both, and after any stop but Ctrl-C, `bin/check` sends
+`bin/check-application` a SIGTERM too. By default, a SIGHUP or SIGTERM ends a
+script at once, with no cleanup, and can leave the command it was running. So
+a script that has something to clean up takes the first SIGINT, SIGTERM, or
+SIGHUP as its stop and ignores later ones, which would cut the cleanup short.
+It keeps ignoring a signal it was started with ignored, as `nohup` sets
+SIGHUP. A shell script starts its last or only command with `exec`, so that
+the command gets the signal.
 
 A project's `.shellcheckrc` configures ShellCheck, such as
 `external-sources=true` to follow the files its scripts source.
@@ -248,7 +252,14 @@ pushes skip it; their kind of change already runs `bin/check`.
 Put a project's own pre-push checks in an executable
 `bin/pre-push-application`. Once the document checks pass, the hook runs it
 from the checkout root with Git's arguments, standard input, and
-environment, and its failure refuses the push.
+environment, and its failure refuses the push. When Ctrl-C or a closed
+terminal stops the push, the hook gives that script 7 minutes to clean up. A
+Python one runs `bin/check --full` with `run_with_cleanup()` from
+`bin/_checks.py` and a limit of 6, `CLEANUP_SECONDS + 60`, since `bin/check`
+gives `bin/check-application` 5: each must outlast the one it runs, or it
+leaves that running. Git passes no stop on to its hook, so a SIGTERM to
+`git push` alone leaves the hook and its checks running; send it to the
+push's process group instead.
 
 Never push past it with `git push --no-verify` to deliver pages that fail.
 Bypass it only when the hook itself is broken, after
