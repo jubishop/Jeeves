@@ -335,25 +335,24 @@ enforced branch protection.
 
 ## Deployment decisions
 
-Documentation, agent instructions, comments, and other nonfunctional
-changes may be pushed without a deployment or release. A
-Project Starter sync with no manual follow-up and no
-[production files](#project-starter-bundles) needs no deployment. Assess every change since the last successful release.
-Deploy when behavior, dependencies, assets, migrations, configuration, or
-operations change, when uncertain, or when asked. A project that deploys on
-push documents its supported skip mechanism and a manual override for edits a
-path filter cannot classify. When skipping, record the reason and the last
-deployed revision.
+Documentation, agent instructions, comments, and other nonfunctional changes
+need no deployment or release, nor does a Project Starter sync with no manual
+follow-up and no [production files](#project-starter-bundles). Assess every
+change since the last successful release, and when skipping, record the
+reason and the last deployed revision. Deploy when behavior, dependencies,
+assets, migrations, configuration, or operations change, when uncertain, or
+when asked. A project that deploys on push documents its supported skip
+mechanism and a manual override for edits a path filter cannot classify.
 
-A project whose deployment reads skip trailers from every commit since its
-last deployment records them for Project Starter sync commits and the home
-guidance review's audit commits too: such a commit without them makes the
-next push deploy, even when that push's own commit skips. The `vps-service`
-bundle's decision needs none on a commit that changes only Markdown outside
-its deploy kit. When the project starts deciding deployment this way, record
-them, mapping each trailer name to a one-line value, as `syncCommitTrailers`
-in `.project-starter.json` for sync commits, and in `~/bin/guidance-review`'s
-`ADOPTER_SETTINGS` for the audits' commits, as `~/docs/guidance-review.md`
+Where the deployment reads skip trailers from every commit since the last
+deployment, as the `vps-service` bundle's does, assess only your own commit or
+pull request, and record only the reason. Trailers on a pull request's last
+commit must hold for all of it, since a squash merge may keep only those.
+Without them, a Project Starter sync commit or a home guidance review's audit
+commit can make the next push deploy. When a project starts deciding this way,
+record them, mapping each name to a one-line value, as `syncCommitTrailers` in
+`.project-starter.json` for sync commits, and in `~/bin/guidance-review`'s
+`ADOPTER_SETTINGS` for audit commits, as `~/docs/guidance-review.md`
 describes.
 
 ## Project Starter bundles
