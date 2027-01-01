@@ -1,11 +1,11 @@
 {
-  "version": "4.73.1",
+  "version": "4.73.2",
   "source": "https://github.com/jubishop/project-starter",
-  "ref": "v4.73.1",
+  "ref": "v4.73.2",
   "managed": {
     "LICENSE.project-starter": "93d5102cea84447b5ce6254e9f4a917d232cc101af0fc8c4bd31171d0740e71b",
     "bin/_checks.py": "c18a22270cc6dc832bbf4c1ea4c4e4cce40c600bce61e0459b38cde33554a271",
-    "bin/_knowledge.py": "09d7e014333bffbca22ed5898e7a76cb636e60f5ec90da1d817134c92178d2a0",
+    "bin/_knowledge.py": "348fa43e6a031ff10f2a372682c9f8eaf816f59bc4c020c49943f3c7cb5097f4",
     "bin/check": "1eb794b0695f4840553f89d5be40060c58a749e9b3a261ac6992b5617c3ab57f",
     "bin/doctor": "bafccb584f6e9fb9fe161d3021f9d3832dc1e51ccabb9bee5794b0222894b79f",
     "bin/hooks/post-checkout": "521c755dea87b8f54d29aa4cad151d636f3bea6803720a05af137f11f35fe795",
@@ -20,10 +20,10 @@
     "bin/setup": "22a1ba1d1cf981957dad1fce20da692d276b864e5e1bf0aa9d70fcc336c6332b",
     "docs/foundation/README.md": "4f95b4ffa4b64103d895ef3b7a8c047dfd94aceab91da630df8a6d3b4775c0cc",
     "docs/foundation/engineering-policy.md": "83087ad0e3230a06a0d861e2338344b94dda5eeef0f71dcc8f480ffe511d9406",
-    "docs/foundation/knowledge-search.md": "72bbb7f354d7d7870d57c67e74c464e597c7e91bd6a7a24adc3fc7f6795830e3"
+    "docs/foundation/knowledge-search.md": "f808637f0a002a71817e9114e6dc439d5507a4e16665fcbdc5005f9d672da8cf"
   },
   "blocks": {
-    "AGENTS.md": "3251f8ec9a9e97af8e26ea983163a49d35e748f2b95290b360887ee21bd90adb",
+    "AGENTS.md": "38745332052917d421705ed4a5f0dc82093864b0abf36bc096e781c16e003990",
     ".gitignore": "25eeca4e619f1c731bc245b73427fcd0d85b5264265beb758010f6eda123242d"
   },
   "overrides": {}
