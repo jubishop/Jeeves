@@ -1,0 +1,6 @@
+#!/bin/sh
+# Install the locked gems when any is missing, as after a Ruby upgrade, whose gem directory starts empty.
+# bin/setup, bin/prep-worktree, and each new worktree run this.
+set -eu
+cd "$(dirname -- "$0")/.."
+bundle check >/dev/null 2>&1 || exec bundle install

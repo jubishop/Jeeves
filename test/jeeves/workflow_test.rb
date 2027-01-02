@@ -236,6 +236,8 @@ class WorkflowTest < Minitest::Test
 
   def test_unsupported_ruby_stops_before_configuration_or_network
     File.write(@tty, "Object.send(:remove_const, :RUBY_VERSION)\nRUBY_VERSION = '3.2.0'\n")
+    # Drop bundle exec's option, since Bundler would refuse the version before Jeeves checks it.
+    @env['RUBYOPT'] = nil
     _out, err, status = run_cli('--version')
     refute status.success?
     assert_includes err, 'Jeeves requires Ruby'

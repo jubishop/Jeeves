@@ -15,6 +15,11 @@ bin/doctor
 bin/check --full
 ```
 
+`bin/setup` also runs `bin/setup-application`, as each new worktree does. It
+installs the locked gems when any is missing. Run it again after a Ruby
+upgrade, since each Ruby version has its own gem directory, which starts
+empty.
+
 Setup needs Git, Python 3, and QMD, plus direnv when the project has an
 `.envrc`, and checks also need ShellCheck; see
 [required tools](foundation/knowledge-search.md#required-tools).
@@ -55,9 +60,9 @@ comments, may be pushed without a version bump or gem release. Follow the
 
 Jeeves supports Ruby 3.3 or newer; development uses Homebrew's current Ruby.
 The CLI and Rake tasks reject older versions before generation or build work.
-Use `bundle install` after selecting a supported Ruby. CI checks Ruby 3.3 and
-the latest stable Ruby on Ubuntu; the local development checkout also runs on
-macOS. Local checks do not establish a passing remote CI run.
+CI checks Ruby 3.3 and the latest stable Ruby on Ubuntu; the local development
+checkout also runs on macOS. Local checks do not establish a passing remote CI
+run.
 
 `bundle exec rake test` runs application tests; a focused invocation is
 `bundle exec ruby -Itest test/jeeves/workflow_test.rb`.

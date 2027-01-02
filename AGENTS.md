@@ -42,7 +42,7 @@ prompt is sarcastic; users can customize a global or repository prompt.
   model, and prompt settings.
 - Run `bundle exec rake test`, or one test file, and `bundle exec rake lint`
   for Ruby changes; `bundle exec rake build` builds the gem into `gems/`.
-  `bin/check --full` runs all three through `bundle exec rake validate`.
+  `bin/check --full` runs all three.
 - Publish the gem or push functional changes only when asked. Nonfunctional
   changes, such as docs and comments, may be pushed without a version bump or
   gem release.

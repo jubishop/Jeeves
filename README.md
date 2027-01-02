@@ -119,7 +119,6 @@ See [input limits](docs/configuration.md#output-checks-and-large-diffs).
 
 ```sh
 bin/setup
-bundle install
 bundle exec rake test
 bundle exec rake lint
 bundle exec rake build
